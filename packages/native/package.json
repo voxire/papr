@@ -39,11 +39,6 @@
     "typescript": "^5.3.3",
     "vitest": "^1.2.2"
   },
-  "optionalDependencies": {
-    "@voxire/native-darwin-arm64": "0.1.0",
-    "@voxire/native-darwin-x64": "0.1.0",
-    "@voxire/native-linux-x64-gnu": "0.1.0",
-    "@voxire/native-linux-arm64-gnu": "0.1.0",
-    "@voxire/native-win32-x64-msvc": "0.1.0"
-  }
+  "optionalDependencies": {}
+
 }

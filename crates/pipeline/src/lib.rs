@@ -6,8 +6,8 @@
  */
 
 use glyph_image::RawImage;
-use glyph_inference::{InferenceBackend, InputTensor, TensorShape, normalize_pixels};
-use glyph_preprocess::{PreprocessOptions, preprocess};
+use glyph_inference::{normalize_pixels, InputTensor, TensorShape};
+use glyph_preprocess::{preprocess, PreprocessOptions};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -68,7 +68,11 @@ pub fn run_preprocess(
 /// Convert a preprocessed image to a float tensor for ONNX inference.
 pub fn image_to_tensor(img: &RawImage) -> InputTensor {
     let float_data = normalize_pixels(&img.data);
-    let (h, w, c) = (img.height as usize, img.width as usize, img.channels as usize);
+    let (h, w, c) = (
+        img.height as usize,
+        img.width as usize,
+        img.channels as usize,
+    );
 
     InputTensor {
         name: "input".to_string(),

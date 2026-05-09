@@ -18,8 +18,9 @@
     "rust:test": "cargo test --workspace",
     "rust:fmt": "cargo fmt --all",
     "rust:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
-    "release": "changeset publish",
-    "changeset": "changeset"
+    "release": "pnpm build:ts && changeset publish",
+    "changeset": "changeset",
+    "version": "changeset version"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.1",

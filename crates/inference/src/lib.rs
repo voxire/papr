@@ -104,7 +104,13 @@ impl InferenceBackend for StubBackend {
             .iter()
             .map(|&name| OutputTensor {
                 name: name.to_string(),
-                data: vec![0.0; inputs.first().map(|i| i.shape.total_elements()).unwrap_or(1)],
+                data: vec![
+                    0.0;
+                    inputs
+                        .first()
+                        .map(|i| i.shape.total_elements())
+                        .unwrap_or(1)
+                ],
                 shape: TensorShape::new(vec![1]),
             })
             .collect())

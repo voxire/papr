@@ -10,7 +10,6 @@ dist/
 
 # Rust
 target/
-Cargo.lock
 
 # Native bindings
 *.node

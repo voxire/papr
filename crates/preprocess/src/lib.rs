@@ -6,8 +6,7 @@
  */
 
 use glyph_image::{
-    binarize_otsu, denoise, normalize_contrast, resize_fit, sharpen, to_grayscale, ImageResult,
-    RawImage,
+    binarize_otsu, denoise, normalize_contrast, resize_fit, sharpen, to_grayscale, RawImage,
 };
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -62,7 +61,10 @@ pub fn preprocess(data: &[u8], options: &PreprocessOptions) -> PreprocessResult<
     if let Some(max_dim) = options.max_dimension {
         img = resize_fit(&img, max_dim)?;
         steps.push(format!("resize_fit({})", max_dim));
-        debug!("Applied resize_fit({}): {}x{}", max_dim, img.width, img.height);
+        debug!(
+            "Applied resize_fit({}): {}x{}",
+            max_dim, img.width, img.height
+        );
     }
 
     // 2. Grayscale

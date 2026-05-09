@@ -11,7 +11,7 @@ use napi::bindgen_prelude::*;
 use napi_derive::napi;
 use serde::{Deserialize, Serialize};
 
-use glyph_preprocess::{PreprocessOptions, preprocess, preset_document, preset_mrz, preset_text};
+use glyph_preprocess::{preprocess, preset_document, preset_mrz, preset_text, PreprocessOptions};
 
 // ---------------------------------------------------------------------------
 // Type re-exports to JavaScript
@@ -52,9 +52,8 @@ pub fn preprocess_image(
     data: Buffer,
     options: Option<JsPreprocessOptions>,
 ) -> napi::Result<JsPreprocessResult> {
-    let opts = options.map(|o| js_to_preprocess_opts(o)).unwrap_or_default();
-    let result = preprocess(&data, &opts)
-        .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    let opts = options.map(js_to_preprocess_opts).unwrap_or_default();
+    let result = preprocess(&data, &opts).map_err(|e| napi::Error::from_reason(e.to_string()))?;
 
     Ok(JsPreprocessResult {
         data: Buffer::from(result.image.data),
@@ -69,8 +68,7 @@ pub fn preprocess_image(
 #[napi]
 pub fn preprocess_document(data: Buffer) -> napi::Result<JsPreprocessResult> {
     let opts = preset_document();
-    let result = preprocess(&data, &opts)
-        .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    let result = preprocess(&data, &opts).map_err(|e| napi::Error::from_reason(e.to_string()))?;
 
     Ok(JsPreprocessResult {
         data: Buffer::from(result.image.data),
@@ -85,8 +83,7 @@ pub fn preprocess_document(data: Buffer) -> napi::Result<JsPreprocessResult> {
 #[napi]
 pub fn preprocess_mrz(data: Buffer) -> napi::Result<JsPreprocessResult> {
     let opts = preset_mrz();
-    let result = preprocess(&data, &opts)
-        .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    let result = preprocess(&data, &opts).map_err(|e| napi::Error::from_reason(e.to_string()))?;
 
     Ok(JsPreprocessResult {
         data: Buffer::from(result.image.data),
@@ -101,8 +98,7 @@ pub fn preprocess_mrz(data: Buffer) -> napi::Result<JsPreprocessResult> {
 #[napi]
 pub fn preprocess_text(data: Buffer) -> napi::Result<JsPreprocessResult> {
     let opts = preset_text();
-    let result = preprocess(&data, &opts)
-        .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    let result = preprocess(&data, &opts).map_err(|e| napi::Error::from_reason(e.to_string()))?;
 
     Ok(JsPreprocessResult {
         data: Buffer::from(result.image.data),
@@ -140,6 +136,5 @@ fn js_to_preprocess_opts(o: JsPreprocessOptions) -> PreprocessOptions {
             (Some(sigma), None) => Some([sigma as f32, 0.0]),
             _ => None,
         },
-        ..Default::default()
     }
 }

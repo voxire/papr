@@ -3,7 +3,7 @@
  * Wraps the `image` crate with Glyph-specific types and utilities.
  */
 
-use image::{DynamicImage, GrayImage, ImageBuffer, Rgb, RgbImage};
+use image::{DynamicImage, GrayImage, ImageBuffer, RgbImage};
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -48,20 +48,22 @@ impl RawImage {
         match self.channels {
             3 => {
                 let img: RgbImage =
-                    ImageBuffer::from_raw(self.width, self.height, self.data.clone())
-                        .ok_or(ImageError::InvalidDimensions {
+                    ImageBuffer::from_raw(self.width, self.height, self.data.clone()).ok_or(
+                        ImageError::InvalidDimensions {
                             width: self.width,
                             height: self.height,
-                        })?;
+                        },
+                    )?;
                 Ok(DynamicImage::ImageRgb8(img))
             }
             1 => {
                 let img: GrayImage =
-                    ImageBuffer::from_raw(self.width, self.height, self.data.clone())
-                        .ok_or(ImageError::InvalidDimensions {
+                    ImageBuffer::from_raw(self.width, self.height, self.data.clone()).ok_or(
+                        ImageError::InvalidDimensions {
                             width: self.width,
                             height: self.height,
-                        })?;
+                        },
+                    )?;
                 Ok(DynamicImage::ImageLuma8(img))
             }
             c => Err(ImageError::UnsupportedFormat(format!("{c} channels"))),
@@ -194,8 +196,8 @@ fn otsu_threshold(pixels: &[u8]) -> u8 {
     let mut max_var = 0f64;
     let mut threshold = 0u8;
 
-    for t in 0..256usize {
-        w_b += histogram[t];
+    for (t, &h) in histogram.iter().enumerate() {
+        w_b += h;
         if w_b == 0 {
             continue;
         }
@@ -203,7 +205,7 @@ fn otsu_threshold(pixels: &[u8]) -> u8 {
         if w_f == 0 {
             break;
         }
-        sum_b += t as f64 * histogram[t] as f64;
+        sum_b += t as f64 * h as f64;
         let mean_b = sum_b / w_b as f64;
         let mean_f = (sum - sum_b) / w_f as f64;
         let var = w_b as f64 * w_f as f64 * (mean_b - mean_f).powi(2);
@@ -224,7 +226,12 @@ mod tests {
         let data = (0..(width * height * 3) as usize)
             .map(|i| (i % 256) as u8)
             .collect();
-        RawImage { data, width, height, channels: 3 }
+        RawImage {
+            data,
+            width,
+            height,
+            channels: 3,
+        }
     }
 
     #[test]
