@@ -52,16 +52,17 @@ export class RapidOcrProvider extends BaseOcrProvider {
   protected async onInitialize(): Promise<void> {
     try {
       // Attempt to load native Rust bindings
-      const native = await import('@voxire/native').catch(() => null);
+      const native = (await import('@voxire/native').catch(() => null)) as NativeWithRapidOcr | null;
       if (native?.RapidOcr) {
-        this.nativeBinding = new native.RapidOcr({
+        const binding = new native.RapidOcr({
           detModelPath: this.config.detModelPath,
           recModelPath: this.config.recModelPath,
           clsModelPath: this.config.clsModelPath,
           numThreads: this.config.numThreads ?? 4,
           boxThreshold: this.config.boxThreshold ?? 0.3,
         });
-        await this.nativeBinding.initialize();
+        await binding.initialize();
+        this.nativeBinding = binding;
       }
     } catch (err) {
       throw new GlyphError(
@@ -95,7 +96,7 @@ export class RapidOcrProvider extends BaseOcrProvider {
     return blocks;
   }
 
-  protected async onDispose(): Promise<void> {
+  protected override async onDispose(): Promise<void> {
     await this.nativeBinding?.dispose();
     this.nativeBinding = null;
   }
@@ -134,9 +135,13 @@ export class RapidOcrProvider extends BaseOcrProvider {
   }
 }
 
-// Stub type for native binding (actual type comes from @voxire/native)
+// Stub types for native binding (actual type comes from @voxire/native when available)
 interface NativeRapidOcr {
   initialize(): Promise<void>;
   recognize(data: Uint8Array, width: number, height: number): Promise<RapidOcrRawWord[]>;
   dispose(): Promise<void>;
+}
+
+interface NativeWithRapidOcr {
+  RapidOcr?: new (config: Record<string, unknown>) => NativeRapidOcr;
 }

@@ -28,7 +28,7 @@ export class FlatJsonFormatter<T extends ParsedFields> implements OutputFormatte
     };
 
     for (const [key, field] of Object.entries(document.fields)) {
-      if (field.confidence >= minConf) {
+      if (field && field.confidence >= minConf) {
         result[key] = field.value;
       }
     }

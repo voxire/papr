@@ -1,5 +1,5 @@
 import type { HookContext, HookName } from '../types/index.js';
-import type { HookHandler, HookRegistry } from '../interfaces/plugin.js';
+import type { HookHandler, HookPayloadMap, HookRegistry } from '../interfaces/plugin.js';
 
 /**
  * InternalHookBus — manages lifecycle hook subscriptions and emission.
@@ -8,15 +8,15 @@ import type { HookHandler, HookRegistry } from '../interfaces/plugin.js';
 export class InternalHookBus implements HookRegistry {
   private readonly handlers = new Map<string, Set<HookHandler<unknown>>>();
 
-  on<K extends HookName>(hook: K, handler: HookHandler): void {
+  on<K extends HookName>(hook: K, handler: HookHandler<HookPayloadMap[K]>): void {
     if (!this.handlers.has(hook)) {
       this.handlers.set(hook, new Set());
     }
-    this.handlers.get(hook)!.add(handler as HookHandler<unknown>);
+    this.handlers.get(hook)!.add(handler as unknown as HookHandler<unknown>);
   }
 
-  off<K extends HookName>(hook: K, handler: HookHandler): void {
-    this.handlers.get(hook)?.delete(handler as HookHandler<unknown>);
+  off<K extends HookName>(hook: K, handler: HookHandler<HookPayloadMap[K]>): void {
+    this.handlers.get(hook)?.delete(handler as unknown as HookHandler<unknown>);
   }
 
   async emit<T>(context: HookContext<T>): Promise<void> {

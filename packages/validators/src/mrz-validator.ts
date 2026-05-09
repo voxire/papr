@@ -1,13 +1,13 @@
 /**
  * MrzValidator — validates MRZ check digits on passport documents.
  */
-import type { GlyphDocument, ParsedFields, ValidationResult, ValidatorInfo } from '@voxire/core';
+import type { GlyphDocument, ParsedField, ParsedFields, ValidationResult, ValidatorInfo } from '@voxire/core';
 import { computeMrzCheckDigit } from '@voxire/parsers';
 import { BaseDocumentValidator } from './base.js';
 
 interface MrzCapableFields extends ParsedFields {
-  mrz?: { value: unknown; confidence: number };
-  mrzValid?: { value: unknown; confidence: number };
+  mrz?: ParsedField;
+  mrzValid?: ParsedField;
 }
 
 export class MrzValidator extends BaseDocumentValidator<MrzCapableFields> {

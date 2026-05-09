@@ -111,7 +111,9 @@ export interface OcrResult {
 // Parsed fields (output of parsers)
 // ---------------------------------------------------------------------------
 
-export type FieldValue = string | number | boolean | null | FieldValue[] | Record<string, FieldValue>;
+export interface FieldValueArray extends Array<FieldValue> {}
+export interface FieldValueRecord extends Record<string, FieldValue> {}
+export type FieldValue = string | number | boolean | null | FieldValueArray | FieldValueRecord;
 
 export interface ParsedField {
   /** Extracted field value */
@@ -126,7 +128,7 @@ export interface ParsedField {
   normalized?: string;
 }
 
-export type ParsedFields = Record<string, ParsedField>;
+export type ParsedFields = Record<string, ParsedField | undefined>;
 
 // ---------------------------------------------------------------------------
 // Document output schema
@@ -212,7 +214,7 @@ export class GlyphError extends Error {
   constructor(
     message: string,
     public readonly code: GlyphErrorCode,
-    public readonly cause?: unknown,
+    public override readonly cause?: unknown,
   ) {
     super(message);
     this.name = 'GlyphError';

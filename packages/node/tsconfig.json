@@ -1,15 +1,20 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "baseUrl": ".",
+    "paths": {
+      "@voxire/core": ["../core/src/index.ts"],
+      "@voxire/core/*": ["../core/src/*"],
+      "@voxire/providers": ["../providers/src/index.ts"],
+      "@voxire/providers/*": ["../providers/src/*"],
+      "@voxire/parsers": ["../parsers/src/index.ts"],
+      "@voxire/parsers/*": ["../parsers/src/*"],
+      "@voxire/validators": ["../validators/src/index.ts"],
+      "@voxire/validators/*": ["../validators/src/*"],
+      "@voxire/outputs": ["../outputs/src/index.ts"],
+      "@voxire/outputs/*": ["../outputs/src/*"],
+      "@voxire/native": ["../native/src/index.ts"]
+    }
   },
-  "include": ["src"],
-  "references": [
-    { "path": "../core" },
-    { "path": "../providers" },
-    { "path": "../parsers" },
-    { "path": "../validators" },
-    { "path": "../outputs" }
-  ]
+  "include": ["src", "../providers/src/vendor.d.ts"]
 }

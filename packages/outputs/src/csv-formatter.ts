@@ -23,7 +23,7 @@ export class CsvFormatter<T extends ParsedFields> implements OutputFormatter<T, 
     const values: string[] = [document.documentType, String(document.confidence)];
 
     for (const [key, field] of Object.entries(document.fields)) {
-      if (field.confidence >= minConf) {
+      if (field && field.confidence >= minConf) {
         headers.push(key);
         values.push(this.escape(String(field.value ?? '')));
       }

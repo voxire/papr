@@ -41,7 +41,7 @@ export class JsonFormatter<T extends ParsedFields> implements OutputFormatter<T,
     const result: Record<string, unknown> = {};
 
     for (const [key, field] of Object.entries(document.fields)) {
-      if (field.confidence >= minConf) {
+      if (field && field.confidence >= minConf) {
         result[key] = {
           value: field.value,
           confidence: field.confidence,

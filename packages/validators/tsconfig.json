@@ -1,11 +1,13 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "baseUrl": ".",
+    "paths": {
+      "@voxire/core": ["../core/src/index.ts"],
+      "@voxire/core/*": ["../core/src/*"],
+      "@voxire/parsers": ["../parsers/src/index.ts"],
+      "@voxire/parsers/*": ["../parsers/src/*"]
+    }
   },
-  "include": ["src"],
-  "references": [
-    { "path": "../core" }
-  ]
+  "include": ["src"]
 }

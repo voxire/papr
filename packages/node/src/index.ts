@@ -19,6 +19,8 @@
  * ```
  */
 
+import { PipelineBuilder } from '@voxire/core';
+
 // Convenience API
 export { scanDocument } from './scan.js';
 export type { ScanOptions } from './scan.js';

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { PipelineBuilder } from '../builder.js';
-import type { OcrProvider, OcrProviderInfo, OcrResult, ProcessedImage, OcrProviderOptions } from '../../types/index.js';
+import type { OcrProvider, OcrProviderInfo, OcrProviderOptions } from '../../interfaces/ocr-provider.js';
+import type { OcrResult, ProcessedImage } from '../../types/index.js';
 import type { DocumentParser, ParserOptions } from '../../interfaces/parser.js';
 import type { GlyphDocument, ParsedFields } from '../../types/index.js';
 

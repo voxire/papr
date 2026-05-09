@@ -10,6 +10,23 @@ import { GlyphError } from '../types/index.js';
 import { InternalHookBus } from './hooks.js';
 import { PipelineContext } from './context.js';
 
+const MIME_BY_EXT: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  tiff: 'image/tiff',
+  tif: 'image/tiff',
+  bmp: 'image/bmp',
+  pdf: 'application/pdf',
+};
+
+function mimeFromPath(p: string): string {
+  const ext = p.split('.').pop()?.toLowerCase() ?? '';
+  return MIME_BY_EXT[ext] ?? 'application/octet-stream';
+}
+
 export interface PipelineRunOptions {
   /** Override preprocessor options at run time */
   preprocessorOptions?: PreprocessorOptions;
@@ -83,11 +100,10 @@ export class GlyphPipeline<T extends ParsedFields, TOutput = GlyphDocument<T>> {
       };
     } else if (typeof source === 'string') {
       const { readFile } = await import('fs/promises');
-      const { lookup } = await import('mime-types').catch(() => ({ lookup: () => 'application/octet-stream' }));
       const data = await readFile(source);
       rawInput = {
         data,
-        mimeType: (lookup as (p: string) => string | false)(source) || 'application/octet-stream',
+        mimeType: mimeFromPath(source),
         sourcePath: source,
         metadata: options.metadata,
       };

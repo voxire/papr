@@ -102,7 +102,7 @@ export class TesseractProvider extends BaseOcrProvider {
     return blocks;
   }
 
-  protected async onDispose(): Promise<void> {
+  protected override async onDispose(): Promise<void> {
     await this.worker?.terminate();
     this.worker = null;
   }
