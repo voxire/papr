@@ -1,0 +1,48 @@
+{
+  "name": "@voxire/providers",
+  "version": "0.1.0",
+  "description": "OCR provider implementations for @voxire/glyph",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./rapidocr": {
+      "import": "./dist/rapidocr/index.js",
+      "types": "./dist/rapidocr/index.d.ts"
+    },
+    "./tesseract": {
+      "import": "./dist/tesseract/index.js",
+      "types": "./dist/tesseract/index.d.ts"
+    },
+    "./textract": {
+      "import": "./dist/textract/index.js",
+      "types": "./dist/textract/index.d.ts"
+    },
+    "./cloudvision": {
+      "import": "./dist/cloudvision/index.js",
+      "types": "./dist/cloudvision/index.d.ts"
+    },
+    "./mock": {
+      "import": "./dist/mock/index.js",
+      "types": "./dist/mock/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests for this package\" && exit 0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@voxire/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  }
+}

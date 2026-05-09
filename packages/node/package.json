@@ -1,0 +1,47 @@
+{
+  "name": "@voxire/glyph",
+  "version": "0.1.0",
+  "description": "Production-grade OCR and document intelligence platform",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests for this package\" && exit 0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@voxire/core": "workspace:*",
+    "@voxire/parsers": "workspace:*",
+    "@voxire/providers": "workspace:*",
+    "@voxire/validators": "workspace:*",
+    "@voxire/outputs": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  },
+  "keywords": [
+    "ocr",
+    "document-intelligence",
+    "pdf",
+    "passport",
+    "invoice",
+    "onnx",
+    "typescript"
+  ],
+  "author": "Voxire <voxire.tech@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voxire/papr"
+  }
+}

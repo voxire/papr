@@ -1,0 +1,49 @@
+{
+  "name": "@voxire/native",
+  "version": "0.1.0",
+  "description": "Native Rust preprocessing bindings for @voxire/glyph",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "pnpm build:rs && pnpm build:ts",
+    "build:rs": "napi build --platform --release",
+    "build:ts": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests for this package\" && exit 0",
+    "clean": "rm -rf dist *.node",
+    "artifacts": "napi artifacts",
+    "prepublishOnly": "napi prepublish -t npm"
+  },
+  "napi": {
+    "name": "glyph-native",
+    "triples": {
+      "additional": [
+        "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu",
+        "x86_64-unknown-linux-musl",
+        "aarch64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^2.18.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  },
+  "optionalDependencies": {
+    "@voxire/native-darwin-arm64": "0.1.0",
+    "@voxire/native-darwin-x64": "0.1.0",
+    "@voxire/native-linux-x64-gnu": "0.1.0",
+    "@voxire/native-linux-arm64-gnu": "0.1.0",
+    "@voxire/native-win32-x64-msvc": "0.1.0"
+  }
+}

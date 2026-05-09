@@ -1,0 +1,25 @@
+{
+  "name": "@voxire/models",
+  "version": "0.1.0",
+  "description": "ONNX model registry and downloader for @voxire/glyph",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests for this package\" && exit 0",
+    "clean": "rm -rf dist data"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  }
+}

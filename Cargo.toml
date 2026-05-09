@@ -1,0 +1,46 @@
+[workspace]
+members = [
+  "crates/preprocess",
+  "crates/inference",
+  "crates/image",
+  "crates/bindings",
+  "crates/pdf",
+  "crates/pipeline",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Voxire <voxire.tech@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/voxire/papr"
+
+[workspace.dependencies]
+# Async
+tokio = { version = "1.36", features = ["full"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Image processing
+image = "0.25"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# napi-rs (for Node.js bindings)
+napi = { version = "2", features = ["napi4"] }
+napi-derive = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,36 @@
+{
+  "name": "@voxire/glyph-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Glyph — production-grade OCR and document intelligence platform",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:native": "pnpm --filter @voxire/native build",
+    "build:ts": "pnpm -r --filter './packages/**' build",
+    "dev": "pnpm -r --parallel dev",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:ci": "pnpm -r test:ci",
+    "clean": "pnpm -r clean && find . -name 'dist' -not -path '*/node_modules/*' -exec rm -rf {} + 2>/dev/null; true",
+    "format": "prettier --write '**/*.{ts,tsx,json,md}' --ignore-path .gitignore",
+    "rust:build": "cargo build --workspace",
+    "rust:test": "cargo test --workspace",
+    "rust:fmt": "cargo fmt --all",
+    "rust:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
+    "release": "changeset publish",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.1",
+    "@types/node": "^20.11.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.1"
+}

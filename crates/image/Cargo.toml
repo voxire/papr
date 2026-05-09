@@ -1,0 +1,12 @@
+[package]
+name = "glyph-image"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+image.workspace = true
+tracing.workspace = true

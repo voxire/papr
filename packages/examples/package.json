@@ -1,0 +1,22 @@
+{
+  "name": "@voxire/examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Usage examples for @voxire/glyph",
+  "scripts": {
+    "passport": "tsx src/passport.ts",
+    "invoice": "tsx src/invoice.ts",
+    "custom-pipeline": "tsx src/custom-pipeline.ts",
+    "plugin": "tsx src/plugin.ts"
+  },
+  "dependencies": {
+    "@voxire/glyph": "workspace:*",
+    "@voxire/parsers": "workspace:*",
+    "@voxire/validators": "workspace:*",
+    "@voxire/outputs": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

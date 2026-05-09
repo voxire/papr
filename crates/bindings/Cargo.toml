@@ -1,0 +1,23 @@
+[package]
+name = "glyph-bindings"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi.workspace = true
+napi-derive.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+glyph-image = { path = "../image" }
+glyph-preprocess = { path = "../preprocess" }
+glyph-pipeline = { path = "../pipeline" }
+
+[build-dependencies]
+napi-build = "2"

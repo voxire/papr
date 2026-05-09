@@ -1,0 +1,51 @@
+
+# Node
+node_modules/
+dist/
+.cache/
+*.tsbuildinfo
+
+# pnpm
+.pnpm-store/
+
+# Rust
+target/
+Cargo.lock
+
+# Native bindings
+*.node
+*.so
+*.dylib
+*.dll
+
+# Test outputs
+coverage/
+*.lcov
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Models (large binary files)
+packages/models/data/*.onnx
+packages/models/data/*.bin
+
+# Build artifacts
+packages/native/build/
+crates/*/target/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

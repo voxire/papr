@@ -1,0 +1,44 @@
+{
+  "name": "@voxire/parsers",
+  "version": "0.1.0",
+  "description": "Document parser implementations for @voxire/glyph",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./passport": {
+      "import": "./dist/passport/index.js",
+      "types": "./dist/passport/index.d.ts"
+    },
+    "./invoice": {
+      "import": "./dist/invoice/index.js",
+      "types": "./dist/invoice/index.d.ts"
+    },
+    "./receipt": {
+      "import": "./dist/receipt/index.js",
+      "types": "./dist/receipt/index.d.ts"
+    },
+    "./generic": {
+      "import": "./dist/generic/index.js",
+      "types": "./dist/generic/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@voxire/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  }
+}
